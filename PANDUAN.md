@@ -1,37 +1,42 @@
-# Panduan pasang Dashboard Livin' Food Denfest 2026
+# Panduan Performance Merchant Bank Mandiri - Denfest 2026
 
-## A. Database (Google Spreadsheet)
+## A. Kalau dashboard lama sudah terpasang (update)
 
-1. Buat Google Spreadsheet baru, beri nama misalnya **DB Livin Food Denfest 2026**.
-2. Buka **Ekstensi > Apps Script**. Hapus isi yang ada, tempel seluruh isi `Code.gs`, lalu simpan.
-3. Pilih fungsi **setup** di atas, tekan **Jalankan**, lalu izinkan aksesnya. Jika muncul peringatan "Google belum memverifikasi aplikasi ini", pilih **Lanjutan**, lalu lanjutkan ke proyek (ini skrip Anda sendiri).
-4. Kembali ke Spreadsheet. Sheet **Merchant** berisi PIN tiap merchant, sheet **Transaksi** masih kosong.
-5. Di Apps Script pilih **Terapkan > Deployment baru > Aplikasi web**:
-   - Jalankan sebagai: **Saya**
-   - Yang memiliki akses: **Siapa saja**
-6. Salin URL yang berakhiran `/exec`.
+Kerjakan berurutan. Data dan PIN Livin' Food yang sudah ada tidak berubah.
 
-## B. Website (GitHub)
+1. Buka Spreadsheet > **Ekstensi > Apps Script**. Ganti seluruh isi `Code.gs` dengan yang baru, lalu simpan.
+2. Pilih fungsi **setup**, tekan **Jalankan**. Sheet **Admin**, **Livin Merchant**, dan **Riwayat Upload** akan muncul.
+3. **Terapkan > Kelola deployment > Edit (ikon pensil) > Versi: Versi baru > Terapkan**. URL tetap sama.
+4. Di GitHub, upload `index.html` dan `Admin.html`. Jangan ubah `config.js`.
 
-1. Buka `config.js`, tempel URL tadi di antara tanda kutip `API_URL: ""`.
-2. Upload `index.html` dan `config.js` ke repo baru.
-3. Aktifkan **Settings > Pages > Deploy from a branch > main**.
-4. Buka alamat Pages. Pita kuning "Mode contoh" harus sudah hilang. Jika masih ada, `config.js` belum terisi.
+## B. Kalau belum pernah dipasang
 
-Jangan upload PIN atau isi sheet Merchant ke GitHub.
+1. Buat Google Spreadsheet baru, buka **Ekstensi > Apps Script**, tempel isi `Code.gs`, simpan, lalu jalankan **setup**.
+2. **Terapkan > Deployment baru > Aplikasi web**. Jalankan sebagai: **Saya**. Akses: **Siapa saja**. Salin URL `/exec`.
+3. Tempel URL itu di `config.js`, lalu upload `index.html`, `Admin.html`, dan `config.js` ke repo GitHub.
+4. **Settings > Pages**, pilih branch **main**, folder **/(root)**, **Save**.
 
-## C. Untuk merchant
+## C. Upload data Livin' Merchant
 
-1. Buka alamat dashboard, tekan **Login merchant**.
-2. Pilih nama (Kini Bali, Mimik Juice, Sruuput Kopi, atau Lucky Croot Time), isi PIN. Login bertahan 5 hari di HP itu.
-3. Setiap ada pembelian: ketik nominal atau tekan tombol cepat (+5 rb, +10 rb, dst.), atur jumlah item, lalu **Simpan pembelian**.
-4. Salah input: buka **Riwayat**, tekan **Batalkan**, lalu input ulang.
-5. No. order dan pembelian yang terlambat diinput: buka **Isi no. order atau ubah waktu**.
+1. Buka alamat website ditambah `/Admin.html` (huruf A kapital).
+2. Isi PIN admin. PIN ada di sheet **Admin**, kolom PIN.
+3. Pilih satu atau beberapa file Excel, cek ringkasannya, lalu tekan **Upload**.
 
-## D. Mengelola data
+Kolom yang dibaca (dicari dari judulnya, bukan dari hurufnya):
 
-- **Ganti PIN:** ubah kolom PIN di sheet Merchant. Login lama merchant itu langsung keluar.
-- **Tambah merchant:** isi satu baris baru di sheet Merchant (ID, nama, PIN), lalu tambahkan ID dan nama yang sama di `index.html`. Code.gs tidak perlu di-deploy ulang.
-- **Koreksi angka:** ubah langsung di sheet Transaksi. Dashboard mengikuti dalam sekitar 30 detik.
-- **Pembelian yang dibatalkan** tetap tercatat dengan status BATAL dan tidak dihitung.
-- **Setelah mengubah Code.gs:** Terapkan > Kelola deployment > Edit > Versi baru. URL tetap sama.
+| Data | Judul kolom | Posisi di contoh file |
+|---|---|---|
+| Nama merchant | Merchant Name | O |
+| Sales volume | Transaction Amount | K |
+| Tanggal | Transaction Date | E |
+| Jam | Transaction Time | F |
+
+Aturan hitung:
+- Hanya transaksi berstatus **Approved** dan bertanggal **28 sampai 31 Desember 2026** yang dihitung.
+- File yang sama atau file lanjutan boleh diupload lagi. Transaksi dikenali dari Retrieval Reference Number, jadi tidak dobel.
+- Nama dan nomor akun pelanggan tidak dikirim ke database.
+- Salah file: tekan **Hapus** di samping nama merchant, lalu upload file yang benar.
+
+## D. Livin' Food
+
+Alurnya tetap: merchant menekan **Login merchant**, isi PIN, lalu catat setiap pembelian.
