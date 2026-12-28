@@ -23,7 +23,7 @@ Jangan upload PIN atau isi sheet Merchant ke GitHub.
 ## C. Untuk merchant
 
 1. Buka alamat dashboard, tekan **Login merchant**.
-2. Pilih nama (Kini Bali, Mimik Juice, atau Sruuput Kopi), isi PIN. Login bertahan 5 hari di HP itu.
+2. Pilih nama (Kini Bali, Mimik Juice, Sruuput Kopi, atau Lucky Croot Time), isi PIN. Login bertahan 5 hari di HP itu.
 3. Setiap ada pembelian: ketik nominal atau tekan tombol cepat (+5 rb, +10 rb, dst.), atur jumlah item, lalu **Simpan pembelian**.
 4. Salah input: buka **Riwayat**, tekan **Batalkan**, lalu input ulang.
 5. No. order dan pembelian yang terlambat diinput: buka **Isi no. order atau ubah waktu**.
@@ -31,6 +31,7 @@ Jangan upload PIN atau isi sheet Merchant ke GitHub.
 ## D. Mengelola data
 
 - **Ganti PIN:** ubah kolom PIN di sheet Merchant. Login lama merchant itu langsung keluar.
+- **Tambah merchant:** isi satu baris baru di sheet Merchant (ID, nama, PIN), lalu tambahkan ID dan nama yang sama di `index.html`. Code.gs tidak perlu di-deploy ulang.
 - **Koreksi angka:** ubah langsung di sheet Transaksi. Dashboard mengikuti dalam sekitar 30 detik.
 - **Pembelian yang dibatalkan** tetap tercatat dengan status BATAL dan tidak dihitung.
 - **Setelah mengubah Code.gs:** Terapkan > Kelola deployment > Edit > Versi baru. URL tetap sama.
